@@ -1,39 +1,38 @@
-# HATTRICK 3x3 Graphics Engine — Starter 0.1.0
+# HATTRICK 3x3 Graphics Engine
 
-A separate Next.js starter for a 3x3 basketball operator console and transparent HTML scorebug for vMix GT / browser input.
+Offline-first 3x3 tournament operations and broadcast graphics.
 
 ## Requirements
-- Node.js 20.9+ (Node 22 LTS recommended)
+- Node.js 22.13+ (Node 24 LTS recommended; uses built-in `node:sqlite`)
 - npm
 
 ## Run locally
-```bash
+```powershell
 npm install
 npm run dev
 ```
+
 Open:
-- Operator console: http://localhost:3000
+- Dashboard: http://localhost:3000
+- Operator console: http://localhost:3000/operator
 - Transparent scorebug: http://localhost:3000/graphics/scorebug
-- Match API: http://localhost:3000/api/match
 
-## vMix setup
-1. Run the app on the production graphics PC.
-2. Add a vMix **Web Browser** input pointing to `http://127.0.0.1:3000/graphics/scorebug`.
-3. Set the browser input to 1920x1080.
-4. Keep the page background transparent; use the browser input's alpha/transparent background support as configured in vMix.
-5. Keep the operator console open separately at `http://127.0.0.1:3000`.
+## Persistent database
+The app creates `data/hattrick-3x3.sqlite` automatically. Set `HATTRICK_DB_PATH` to choose another location. SQLite WAL mode is enabled. Live match state survives refreshes and application restarts.
 
-## Current scope
-- Editable event, match number, period, team names and short names
-- Manual +1 / +2 scoring and score undo
-- Team foul and timeout counters
-- 10-minute game clock and 12-second shot clock controls
-- Possession indicator and match status
-- Separate transparent scorebug route
-- REST endpoint: `GET /api/match`, `POST /api/match`
+## Ultra Score UDP
+```powershell
+npm run udp:bridge
+```
+The bridge listens on UDP 2800 and forwards decoded Ultra Score packets to `/api/match`. Configure Ultra Score Data Out to the HATTRICK PC LAN IP and port 2800.
 
-## Important prototype notes
-- This first build uses process-memory match state. It is suitable for a single local development instance, but state resets when the server restarts and is not yet production-safe across multiple server workers.
-- The timer values are calculated in the browser from server timestamps. Production clock hardening, persistence, event log, WebSocket transport, player fouls, free throws, substitutions, overtime and FIBA rule validation are next milestones.
-- The shot clock `RESET 2` button is a manual operator shortcut; use it only when the applicable competition rules call for a 2-second reset.
-- Confirm current FIBA 3x3 competition regulations before tournament deployment. This is a graphics/software prototype, not a certified scoring system.
+## FIBA Statistics Client ingestion
+Configure the FIBA receiver/agent to POST its existing message envelope to `http://127.0.0.1:3000/api/fiba-feed`. Set the same `FIBA_AGENT_API_KEY` in the HATTRICK app environment and the agent's `X-Agent-API-Key` header.
+
+The endpoint stores each original JSON message in SQLite, deduplicates identical messages, and maintains the latest snapshot per match and feed type. Check receiver/database status with GET `/api/fiba-feed`. Existing envelope fields `message`, `matchId`, and `receivedAtUtc` are accepted without rewriting the FIBA message.
+
+## Clock configuration
+Default game clock: 10:10. Shot clock: 12 seconds. Incoming Ultra Score clock remains authoritative during a live match.
+
+## Implementation status
+The first persistence layer includes durable live match state and raw FIBA JSON ingestion. Tournament setup migration, normalized FIBA player/team statistics, fixture generation, automatic standings/results, and end-to-end live-device validation are still required before live-event deployment.
