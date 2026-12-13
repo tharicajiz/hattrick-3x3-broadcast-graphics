@@ -15,14 +15,14 @@ export default function ScoreboardDesigner(){
  const [design,setDesign]=useState<ScoreboardDesign>(defaultDesign),[selected,setSelected]=useState('homename'),[tab,setTab]=useState('style'),[zoom,setZoom]=useState(55),[saved,setSaved]=useState(false),[pointText,setPointText]=useState('');
  const svg=useRef<SVGSVGElement>(null),file=useRef<HTMLInputElement>(null),history=useRef<ScoreboardDesign[]>([]),future=useRef<ScoreboardDesign[]>([]);
  const el=design.elements.find(x=>x.id===selected)||null;
- useEffect(()=>{try{const s=localStorage.getItem(DESIGN_KEY);if(s){const d=JSON.parse(s);if(d.version===1)setDesign(d);}}catch{}},[]);
+ useEffect(()=>{let alive=true;fetch('/api/design',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(alive&&d&&d.version===1)setDesign(d);}).catch(()=>{try{const s=localStorage.getItem(DESIGN_KEY);if(s){const d=JSON.parse(s);if(alive&&d.version===1)setDesign(d);}}catch{}});return()=>{alive=false;}},[]);
  useEffect(()=>{setPointText(el?JSON.stringify(el.points):'');},[selected]);
  const commit=(d:ScoreboardDesign)=>{history.current.push(design);if(history.current.length>40)history.current.shift();future.current=[];setDesign(d);setSaved(false);};
  const patch=(p:Partial<DesignElement>)=>{if(el)commit({...design,elements:design.elements.map(x=>x.id===el.id?{...x,...p}:x)});};
  const add=(kind:DesignKind,name:string,points:{x:number;y:number}[]=[])=>{const e=blank(kind,name);e.points=points;commit({...design,elements:[...design.elements,e]});setSelected(e.id);};
  const undo=()=>{const d=history.current.pop();if(d){future.current.push(design);setDesign(d);setSaved(false);}};
  const redo=()=>{const d=future.current.pop();if(d){history.current.push(design);setDesign(d);setSaved(false);}};
- const save=()=>{localStorage.setItem(DESIGN_KEY,JSON.stringify(design));setSaved(true);};
+ const save=async()=>{try{const r=await fetch('/api/design',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(design)});if(!r.ok)throw new Error('Save failed');localStorage.setItem(DESIGN_KEY,JSON.stringify(design));setSaved(true);}catch{alert('Unable to save design. Check the HATTRICK server connection.');}};
  const exportJson=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(design,null,2)],{type:'application/json'}));a.href=u;a.download='hattrick-3x3-scoreboard-design.json';a.click();URL.revokeObjectURL(u);};
  const importJson=(f:File)=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(String(r.result));if(d.version===1&&Array.isArray(d.elements)){commit(d);setSelected(d.elements[0]?.id||'');}}catch{alert('Invalid design file');}};r.readAsText(f);};
  const move=(dir:number)=>{if(!el)return;const a=[...design.elements],i=a.findIndex(x=>x.id===el.id),j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit({...design,elements:a});};
