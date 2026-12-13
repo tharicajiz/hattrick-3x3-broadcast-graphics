@@ -1,11 +1,12 @@
 import type {DesignElement,ScoreboardDesign,DataField,DesignKind} from './scoreboard-design';
-type Theme={id:string;name:string;tagline:string;palette:[string,string,string];style:'bar'|'split'|'neon'|'minimal'|'angular'};
+type Theme={id:string;name:string;tagline:string;palette:[string,string,string];style:'bar'|'split'|'neon'|'minimal'|'angular'|'fiba'};
 const themes:Theme[]=[
 {id:'court-classic',name:'COURT CLASSIC',tagline:'Clean broadcast lower third',palette:['#101820','#D7FF35','#FFFFFF'],style:'bar'},
 {id:'electric-arena',name:'ELECTRIC ARENA',tagline:'Neon energy with bold panels',palette:['#090B18','#00E5FF','#FFFFFF'],style:'neon'},
 {id:'pro-league',name:'PRO LEAGUE',tagline:'Premium red and graphite',palette:['#171717','#F04438','#FFFFFF'],style:'split'},
 {id:'minimal-dark',name:'MINIMAL DARK',tagline:'Compact and elegant',palette:['#080808','#F5F5F5','#B8FF3B'],style:'minimal'},
-{id:'velocity',name:'VELOCITY',tagline:'Fast angled sports package',palette:['#111827','#FFB000','#FFFFFF'],style:'angular'}
+{id:'velocity',name:'VELOCITY',tagline:'Fast angled sports package',palette:['#111827','#FFB000','#FFFFFF'],style:'angular'},
+{id:'fiba-3x3-court',name:'FIBA 3X3 COURT',tagline:'International 3x3-inspired broadcast scoreboard',palette:['#08090B','#F2F2F2','#FF3B30'],style:'fiba'}
 ];
 const make=(id:string,name:string,kind:DesignKind,x:number,y:number,w:number,h:number,fill:string,extra:Partial<DesignElement>={}):DesignElement=>({id,name,kind,x,y,width:w,height:h,rotation:0,skewX:0,skewY:0,fill,fill2:fill,gradient:false,stroke:'none',strokeWidth:0,opacity:1,radius:0,corners:[0,0,0,0],shadow:false,shadowX:0,shadowY:5,shadowBlur:14,shadowSpread:0,glow:false,glowColor:fill,blur:0,text:'',fontFamily:'Arial',fontSize:42,fontWeight:900,italic:false,align:'center',data:'static',points:[],imageUrl:'',visible:true,locked:false,animation:'fade',duration:350,delay:0,easing:'ease-out',...extra});
 const text=(id:string,name:string,data:DataField,x:number,y:number,w:number,h:number,size:number,color:string,align:'left'|'center'|'right'='center',extra:Partial<DesignElement>={})=>make(id,name,'text',x,y,w,h,color,{data,fontSize:size,align,...extra});
@@ -64,7 +65,7 @@ function base(t:Theme):ScoreboardDesign{
  label('away','Away team','away.name',930,890,220,55,34,white,'right');
  label('event','Pool / Event','match.event',150,950,420,22,17,'#aaaaaa','left');
  label('period','Period','match.period',630,950,180,22,17,accent);
- }else{
+ }else if(t.style==='angular'){
  panel('base',100,830,1120,155,bg,{shadow:true,shadowY:10,shadowBlur:20});
  e.push(make('left-cut','Left angle','polygon',100,830,70,155,accent,{points:[{x:100,y:0},{x:100,y:100},{x:0,y:100}],data:'static'}));
  panel('top-accent',170,830,1050,8,accent);
@@ -77,6 +78,24 @@ function base(t:Theme):ScoreboardDesign{
  label('as','Away score','away.score',900,860,130,100,66,bg);
  label('clock','Match clock','match.clock',1040,855,170,60,48,white);
  label('period','Period','match.period',1040,920,170,30,22,accent);
+ }else{
+ // FIBA 3x3-inspired compact black scorebug: mirrored teams, central game clock and red live accent.
+ panel('fiba-base',90,835,1160,155,'#08090B',{radius:4,corners:[4,4,4,4],shadow:true,shadowY:12,shadowBlur:24});
+ panel('fiba-top-rule',90,835,1160,6,accent);
+ panel('fiba-home',90,841,410,143,'#F2F2F2');
+ panel('fiba-away',840,841,410,143,'#F2F2F2');
+ panel('fiba-clock-panel',500,841,340,143,'#111317');
+ panel('fiba-home-score',385,841,115,143,accent);
+ panel('fiba-away-score',840,841,115,143,accent);
+ label('fiba-event','Event / Match','match.event',112,850,255,22,16,'#555555','left');
+ label('fiba-home-name','Home team','home.name',112,882,260,48,34,'#08090B','left');
+ label('fiba-home-fouls','Home fouls','home.fouls',112,938,245,24,18,'#333333','left');
+ label('fiba-home-points','Home score','home.score',385,861,115,100,68,'#08090B');
+ label('fiba-clock','Game clock','match.clock',520,855,300,72,62,'#FFFFFF');
+ label('fiba-period','Period / Game','match.period',520,930,300,32,22,accent);
+ label('fiba-away-points','Away score','away.score',840,861,115,100,68,'#08090B');
+ label('fiba-away-name','Away team','away.name',970,882,255,48,34,'#08090B','right');
+ label('fiba-away-fouls','Away fouls','away.fouls',985,938,240,24,18,'#333333','right');
  }
  return {version:1,name:t.name,width:1920,height:1080,background:'transparent',transition:'fade',transitionDuration:350,elements:e};
 }
