@@ -1,5 +1,6 @@
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 
 const file = process.env.HATTRICK_DB_PATH || join(process.cwd(), 'data', 'hattrick-3x3.sqlite');
@@ -45,7 +46,6 @@ export function writeState(key: string, payload: unknown): void {
 }
 
 export function saveFibaFeed(input: { matchId?: string | null; message: Record<string, unknown>; receivedAt?: string }): { inserted: boolean; feedType: string; matchId: string | null } {
-  const { createHash } = require('node:crypto') as typeof import('node:crypto');
   const feedType = String(input.message.type || 'unknown');
   const matchId = input.matchId || (typeof input.message.matchId === 'string' ? input.message.matchId : null);
   const receivedAt = input.receivedAt || new Date().toISOString();
