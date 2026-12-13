@@ -12,18 +12,23 @@ button { cursor: pointer; }
 .field { width: 100%; border: 1px solid #303a3b; background: #090e0f; border-radius: 8px; padding: 10px 12px; color: white; outline: none; }
 .field:focus { border-color: var(--lime); }
 .panel { background: #111819; border: 1px solid #273132; border-radius: 14px; padding: 18px; }
-.scorebug-stage { width: 100%; min-height: 100vh; display: flex; align-items: flex-end; justify-content: center; padding: 0 4vw 9vh; background: transparent; }
-.scorebug { width: min(1100px, 94vw); display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; filter: drop-shadow(0 12px 28px #0009); }
-.score-team { min-width: 0; background: rgba(8,12,13,.96); border-top: 3px solid var(--lime); display: flex; align-items: center; gap: 16px; padding: 16px 22px; }
-.score-team.away { flex-direction: row-reverse; text-align: right; }
-.team-code { font-size: clamp(12px,1.5vw,18px); color: #aeb8b1; font-weight: 900; letter-spacing: .12em; }
-.team-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(15px,2vw,25px); font-weight: 950; letter-spacing: -.04em; text-transform: uppercase; }
-.team-score { font-size: clamp(38px,5vw,64px); line-height: .9; font-weight: 1000; color: white; min-width: 48px; }
-.score-center { background: var(--lime); color: #10140a; min-width: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 18px; }
-.main-clock { font-size: clamp(26px,3vw,40px); font-weight: 1000; line-height: 1; font-variant-numeric: tabular-nums; }
-.clock-label { font-size: 9px; font-weight: 1000; letter-spacing: .2em; margin-top: 4px; }
-.shot-clock { position: absolute; top: -27px; right: 0; background: #f4f5f1; color: #10140a; font-weight: 1000; font-size: 16px; padding: 5px 12px; border-radius: 5px 5px 0 0; }
-.scorebug-wrap { position: relative; width: min(1100px,94vw); }
-.score-meta { display:flex; justify-content:space-between; align-items:center; background:rgba(17,23,24,.95); color:#d7ff35; padding:7px 14px; font-size:10px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
-.score-bottom { display:flex; justify-content:space-between; background:rgba(8,12,13,.92); padding:6px 16px; color:#d5ddd5; font-size:10px; font-weight:800; letter-spacing:.12em; }
-@media (max-width:650px) { .score-team { gap:8px; padding:12px 8px; } .score-center { min-width:95px; padding:8px; } .team-score { min-width:32px; } .score-meta,.score-bottom { font-size:8px; } }
+.scorebug-stage { width:100%; min-height:100vh; display:flex; align-items:flex-end; justify-content:flex-start; padding:0 0 4vh 3.5vw; background:transparent; }
+.scorebug-wrap { position:relative; width:min(570px,48vw); filter:drop-shadow(0 8px 14px #0009); font-family:Arial,Helvetica,sans-serif; }
+.score-meta { height:23px; display:flex; align-items:center; justify-content:center; background:#050505; color:#fff; font-size:12px; font-style:italic; font-weight:900; letter-spacing:.12em; text-transform:uppercase; border-bottom:3px solid #f4d21e; }
+.score-title-row { display:grid; grid-template-columns:72px 1fr 118px; height:49px; background:#050505; color:#fff; align-items:stretch; }
+.score-brand { display:flex; align-items:center; justify-content:center; background:#050505; color:#fff; font-size:23px; font-weight:1000; font-style:italic; letter-spacing:-.08em; }
+.score-match-title { display:flex; align-items:center; padding:0 13px; background:#050505; border-left:5px solid #f4d21e; font-size:clamp(15px,1.7vw,24px); font-style:italic; font-weight:1000; text-transform:uppercase; }
+.score-main-clock { display:flex; align-items:center; justify-content:center; background:#050505; color:#fff; font-size:clamp(24px,2.6vw,37px); font-style:italic; font-weight:1000; font-variant-numeric:tabular-nums; }
+.scorebug { width:100%; display:grid; grid-template-columns:9px 1fr; grid-template-rows:46px 46px; }
+.score-team { min-width:0; display:grid; grid-template-columns:minmax(0,1fr) 72px 76px 52px; align-items:center; background:#050505; color:#fff; border-bottom:2px solid #d5d5d5; }
+.score-team:nth-child(2) { grid-column:2; grid-row:1; }
+.score-team:nth-child(4) { grid-column:2; grid-row:2; }
+.score-accent { grid-column:1; }
+.home-accent { grid-row:1; background:#1769c2; }
+.away-accent { grid-row:2; background:#f5f5ed; }
+.team-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 12px; font-size:clamp(15px,1.8vw,25px); line-height:1; font-weight:1000; font-style:italic; text-transform:uppercase; }
+.team-flag { display:flex; align-items:center; justify-content:center; height:100%; background:#fff; color:#111; font-size:30px; }
+.team-score { display:flex; align-items:center; justify-content:center; height:100%; background:#f5f5ed; color:#050505; font-size:clamp(25px,3vw,40px); font-weight:1000; font-style:italic; font-variant-numeric:tabular-nums; }
+.team-fouls { display:flex; align-items:center; justify-content:center; height:100%; background:#c9c9c9; color:#111; font-size:clamp(17px,2vw,27px); font-weight:900; font-variant-numeric:tabular-nums; }
+.scorebug-foot { display:flex; justify-content:space-between; background:#050505; color:#d8d8d8; padding:5px 10px; font-size:9px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+@media (max-width:650px) { .scorebug-wrap { width:min(570px,88vw); } .score-title-row { grid-template-columns:55px 1fr 90px; height:42px; } .scorebug { grid-template-rows:39px 39px; } .score-team { grid-template-columns:minmax(0,1fr) 48px 58px 40px; } .team-flag { font-size:23px; } .score-meta { height:19px; font-size:10px; } .scorebug-foot { font-size:8px; } }
