@@ -32,3 +32,10 @@ button { cursor: pointer; }
 .team-fouls { display:flex; align-items:center; justify-content:center; height:100%; background:#c9c9c9; color:#111; font-size:clamp(17px,2vw,27px); font-weight:900; font-variant-numeric:tabular-nums; }
 .scorebug-foot { display:flex; justify-content:space-between; background:#050505; color:#d8d8d8; padding:5px 10px; font-size:9px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
 @media (max-width:650px) { .scorebug-wrap { width:min(570px,88vw); } .score-title-row { grid-template-columns:55px 1fr 90px; height:42px; } .scorebug { grid-template-rows:39px 39px; } .score-team { grid-template-columns:minmax(0,1fr) 48px 58px 40px; } .team-flag { font-size:23px; } .score-meta { height:19px; font-size:10px; } .scorebug-foot { font-size:8px; } }
+
+@keyframes h3x-fade { from { opacity:0; } to { opacity:1; } }
+@keyframes h3x-slide-left { from { opacity:0; transform:translateX(8%); } to { opacity:1; } }
+@keyframes h3x-slide-right { from { opacity:0; transform:translateX(-8%); } to { opacity:1; } }
+@keyframes h3x-slide-up { from { opacity:0; transform:translateY(8%); } to { opacity:1; } }
+@keyframes h3x-zoom { from { opacity:0; scale:.75; } to { opacity:1; scale:1; } }
+@keyframes h3x-wipe { from { opacity:0; clip-path:inset(0 100% 0 0); } to { opacity:1; clip-path:inset(0 0 0 0); } }
