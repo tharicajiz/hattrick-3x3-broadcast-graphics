@@ -17,6 +17,6 @@ export default function Scorebug() {
       <div className="score-accent away-accent"/>
       <div className="score-team"><div className="team-name">{match.away.name}</div><div className="team-flag">{match.away.flag || '🏳️'}</div><div className="team-score">{match.away.score}</div><div className="team-fouls">{match.away.fouls}</div></div>
     </div>
-    <div className="scorebug-foot"><span>{match.period}</span><span>{match.possession ? `${match.possession.toUpperCase()} BALL` : 'HATTRICK 3X3'}</span><span>{match.status}</span></div>
+    <div className="scorebug-foot"><span>{match.period}</span><span>{match.possession ? `${match.possession.toUpperCase()} BALL` : '3X3'}</span><span>{match.status}</span></div>
   </div></main>;
 }
