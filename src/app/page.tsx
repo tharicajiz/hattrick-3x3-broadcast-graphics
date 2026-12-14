@@ -8,7 +8,6 @@ const pages = [
  {group:'GRAPHICS',title:'GRAPHICS CONTROL',desc:'Select, preview, PUSH and OUT all 16 Theme 1 graphics.',href:'/graphics/admin',tag:'ADMIN'},
  {group:'GRAPHICS',title:'GRAPHICS OUTPUT',desc:'Transparent output canvas for the selected on-air graphic.',href:'/graphics/output',tag:'OUTPUT'},
  {group:'GRAPHICS',title:'SCOREBUG OUTPUT',desc:'Open the live transparent scorebug for vMix.',href:'/graphics/scorebug',tag:'OUTPUT'},
- {group:'GRAPHICS',title:'GRAPHICS DESIGNER',desc:'Design scoreboard layers, text, shapes and data fields.',href:'/graphics/designer',tag:'DESIGN'},
 ];
 export default function Dashboard(){
  const [items,setItems]=useState<Tournament[]>([]);
