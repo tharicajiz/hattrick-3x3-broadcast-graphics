@@ -1,11 +1,11 @@
-export type DesignKind = 'rect'|'ellipse'|'line'|'polygon'|'text'|'image';
+export type DesignKind = 'rect'|'ellipse'|'line'|'polygon'|'text'|'image'|'video';
 export type DataField = 'static'|'home.name'|'away.name'|'home.score'|'away.score'|'home.fouls'|'away.fouls'|'home.flag'|'away.flag'|'match.clock'|'match.period'|'match.event'|'match.title'|'match.possession';
 export type DesignElement = {
  id:string; name:string; kind:DesignKind; x:number; y:number; width:number; height:number; rotation:number; skewX:number; skewY:number;
  fill:string; fill2:string; gradient:boolean; stroke:string; strokeWidth:number; opacity:number; radius:number; corners:[number,number,number,number];
  shadow:boolean; shadowX:number; shadowY:number; shadowBlur:number; shadowSpread:number; glow:boolean; glowColor:string; blur:number;
  text:string; fontFamily:string; fontSize:number; fontWeight:number; italic:boolean; align:'left'|'center'|'right'; data:DataField;
- points:{x:number;y:number}[]; imageUrl:string; visible:boolean; locked:boolean; animation:'none'|'fade'|'slide-left'|'slide-right'|'slide-up'|'zoom'|'wipe'; duration:number; delay:number; easing:string;
+ points:{x:number;y:number}[]; imageUrl:string; visible:boolean; locked:boolean; animation:'none'|'fade'|'slide-left'|'slide-right'|'slide-up'|'zoom'|'wipe'; duration:number; delay:number; easing:string; videoUrl?:string; timelineStart?:number; timelineDuration?:number; autoPause?:boolean;
 };
 export type ScoreboardDesign={version:1;name:string;width:number;height:number;background:string;elements:DesignElement[];transition:'cut'|'fade'|'slide'|'wipe'|'zoom';transitionDuration:number};
 export const DESIGN_KEY='hattrick-3x3-scoreboard-design-v1';
